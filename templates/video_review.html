@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Видеоразбор демоверсии ЕГЭ — Informatics land</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f6f9; color: #333; }
+        .container { display: flex; max-width: 1200px; margin: 0 auto; gap: 20px; }
+        .sidebar { width: 260px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); height: fit-content; }
+        .sidebar h1 { font-size: 24px; margin-top: 0; }
+        .sidebar h3 { margin-top: 20px; font-size: 16px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar li { margin-bottom: 8px; }
+        .sidebar a { text-decoration: none; color: #0056b3; }
+        .sidebar a:hover { text-decoration: underline; }
+        .sidebar a.active { font-weight: bold; color: #000; }
+        .content { flex: 1; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        /* Карточка с переходом на RuTube */
+        .video-card { background: #1a1d24; color: #fff; padding: 45px 25px; border-radius: 10px; text-align: center; margin-top: 20px; }
+        .video-card h3 { margin-top: 0; font-size: 20px; }
+        .video-card p { color: #b0b8c4; max-width: 550px; margin: 12px auto 28px; line-height: 1.5; }
+        .watch-btn { display: inline-block; background: #0056b3; color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 6px; font-weight: bold; font-size: 16px; transition: background 0.2s; }
+        .watch-btn:hover { background: #004494; }
+
+        .description { margin-top: 20px; line-height: 1.6; color: #555; background: #f8faff; padding: 15px; border-radius: 6px; border-left: 4px solid #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Боковое меню -->
+    <aside class="sidebar">
+        <h1>Informatics land</h1>
+        <p style="font-size: 13px; color: #666;">Сайт для подготовки к ЕГЭ по информатике</p>
+
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="/">← Вернуться к каталогу заданий</a></li>
+        </ul>
+
+        <h3>Полезное</h3>
+        <ul>
+            <li><a href="/variants">Варианты ЕГЭ 2026</a></li>
+            <li><a href="/python-guide">Справочник Python</a></li>
+            <li><a href="/scale">Шкала перевода баллов</a></li>
+            <li><a href="/video-review" class="active">Видеоразбор демоверсии</a></li>
+        </ul>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="content">
+        <h2>Разбор новой демоверсии ЕГЭ по информатике</h2>
+
+        <!-- ВОТ ЭТОТ БЛОК ВСТАВЛЕН ВМЕСТО IFRAME -->
+        <div class="video-card">
+            <h3>РАЗБОР НОВОЙ ДЕМОВЕРСИИ ЕГЭ ПО ИНФОРМАТИКЕ (Умскул)</h3>
+            <p>
+                Владелец видео ограничил встраивание плеера на сторонние сайты. Нажмите на кнопку ниже, чтобы открыть полный разбор в хорошем качестве на RuTube.
+            </p>
+            <a href="https://rutube.ru/video/d5ec760fe16829d7881bbbcc550449f1/?r=wd"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="watch-btn">
+                ▶ Смотреть видеоразбор на RuTube
+            </a>
+        </div>
+
+        <div class="description">
+            <strong>О видео:</strong> Полный пошаговый разбор всех заданий демонстрационного варианта ЕГЭ по информатике с пояснениями и решениями на Python.
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Варианты ЕГЭ 2026 — Informatics land</title>
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .header {
+            background-color: #465768;
+            color: #ffffff;
+            padding: 15px 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: normal;
+        }
+        .header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .sidebar a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+        .sidebar a.active {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .content {
+            flex-grow: 1;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e4e8;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .score-banner {
+            background-color: #eef3f8;
+            border-left: 4px solid #465768;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .task-card {
+            border: 1px solid #e0e4e8;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .task-header {
+            background-color: #eef3f8;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e4e8;
+        }
+        .task-body {
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .answer-row {
+            margin-top: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #f0f2f5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .answer-row input[type="text"] {
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+            width: 180px;
+        }
+        .status-ok {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .status-err {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .submit-btn {
+            background-color: #465768;
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #364452;
+        }
+        @media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+    img, table, pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Informatics land</h1>
+        <p>Сайт для подготовки к ЕГЭ по информатике</p>
+    </div>
+
+    <div class="main-container">
+        <!-- Левое меню -->
+        <aside class="sidebar">
+            <h3>Навигация</h3>
+            <ul>
+                <li><a href="{{ url_for('index') }}">← Вернуться к каталогу заданий</a></li>
+            </ul>
+
+            <h3>Выберите вариант</h3>
+            <ul>
+               <h3>Выберите вариант</h3>
+<ul>
+    {% for id, v in variants.items() %}
+    <li>
+        <a href="{{ url_for('variants', var_id=id) }}" class="{% if id == current_id %}active{% endif %}">
+            {{ v.title }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+
+<form action="{{ url_for('generate_variant') }}" method="post" style="margin: 15px 0;">
+    <button type="submit" style="width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+        🔄 Сгенерировать новый вариант
+    </button>
+</form>
+
+<h3>Полезное</h3>
+
+            </ul>
+
+            <h3>Полезное</h3>
+            <ul>
+                <li><a href="{{ url_for('variants') }}" class="active">Варианты ЕГЭ 2026</a></li>
+                <li><a href="{{ url_for('python_guide') }}">Справочник Python</a></li>
+                <li><a href="#">Шкала перевода баллов</a></li>
+                <li><a href="/video-review">Видеоразбор демоверсии</a></li>
+            </ul>
+        </aside>
+
+        <!-- Правая часть с заданиями варианта -->
+        <main class="content">
+            <h2>{{ variant.title }}</h2>
+
+            {% if result %}
+            <div class="score-banner">
+                Результат проверки: решено верно {{ result.score }} из {{ result.total }} заданий.
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('variants', var_id=current_id) }}">
+                {% for task in variant.tasks %}
+                <div class="task-card">
+                    <div class="task-header">
+                        Задание ЕГЭ №{{ task.num }} | {{ task.topic }}
+                    </div>
+                    <div class="task-body">
+                        <div>{{ task.text }}</div>
+
+                        <div class="answer-row">
+                            <label for="ans_{{ task.num }}"><b>Ответ:</b></label>
+                            <input type="text" id="ans_{{ task.num }}" name="ans_{{ task.num }}"
+                                   placeholder="Введите ответ"
+                                   value="{{ result.answers[task.num].user_ans if result else '' }}">
+
+                            {% if result %}
+                                {% if result.answers[task.num].is_correct %}
+                                    <span class="status-ok">✔ Верно</span>
+                                {% else %}
+                                    <span class="status-err">✘ Неверно (Правильный ответ: {{ result.answers[task.num].correct_ans }})</span>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="submit-btn">Проверить весь вариант</button>
+            </form>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Справочник Python — Informatics land</title>
+
+    <style>
+        /* Базовые стили, повторяющие дизайн главной страницы */
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* Верхняя темно-синяя шапка */
+        .header {
+            background-color: #465768;
+            color: #ffffff;
+            padding: 15px 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: normal;
+        }
+        .header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        /* Основной контейнер (левое меню + правый контент) */
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        /* Левая боковая панель */
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .sidebar a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+        .sidebar a.active {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Правая основная колонка */
+        .content {
+            flex-grow: 1;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e4e8;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Карточки с теорией (в стиле блоков заданий) */
+        .theory-card {
+            border: 1px solid #e0e4e8;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .theory-header {
+            background-color: #eef3f8;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e4e8;
+        }
+        .theory-body {
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .theory-body ul {
+            margin-top: 0;
+            padding-left: 20px;
+        }
+        .theory-body li {
+            margin-bottom: 6px;
+        }
+
+        /* Оформление кода */
+        code {
+            background-color: #f4f6f8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: Consolas, Monaco, monospace;
+            color: #c7254e;
+            font-size: 13px;
+        }
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 12px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 10px 0 0 0;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: #212529;
+        }
+        @media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+    img, table, pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <div class="header">
+        <h1>Informatics land</h1>
+        <p>Сайт для подготовки к ЕГЭ по информатике</p>
+    </div>
+
+    <!-- Основная часть -->
+    <div class="main-container">
+
+        <!-- Левое меню -->
+        <aside class="sidebar">
+            <h3>Навигация</h3>
+            <ul>
+                <li><a href="{{ url_for('index') }}">← Вернуться к каталогу заданий</a></li>
+            </ul>
+
+            <h3>Разделы справочника</h3>
+            <ul>
+                <li><a href="#sec1">1. Системы счисления</a></li>
+                <li><a href="#sec2">2. Строки и символы</a></li>
+                <li><a href="#sec3">3. Комбинаторика (itertools)</a></li>
+                <li><a href="#sec4">4. Работа с файлами</a></li>
+                <li><a href="#sec5">5. Полезные функции</a></li>
+            </ul>
+
+            <h3>Полезное</h3>
+            <ul>
+                <li><a href="/variants">Варианты ЕГЭ 2026</a></li>
+                <li><a href="{{ url_for('python_guide') }}" class="active">Справочник Python</a></li>
+                <li><a href="/scale">Шкала перевода баллов</a></li>
+                <li><a href="/video-review">Видеоразбор демоверсии</a></li>
+            </ul>
+        </aside>
+
+        <!-- Правая часть с теорией -->
+        <main class="content">
+            <h2>Справочник Python для ЕГЭ по информатике</h2>
+
+            <!-- Блок 1 -->
+            <div class="theory-card" id="sec1">
+                <div class="theory-header">1. Системы счисления (Задания ЕГЭ №5, №14)</div>
+                <div class="theory-body">
+                    <ul>
+                        <li><b>Из 10-й в 2-ю, 8-ю и 16-ю:</b> используем функции <code>bin(x)[2:]</code>, <code>oct(x)[2:]</code>, <code>hex(x)[2:]</code>. Срез <code>[2:]</code> убирает префиксы <code>0b</code>, <code>0o</code>, <code>0x</code>.</li>
+                        <li><b>Из любой системы (основание от 2 до 36) в 10-ю:</b> используем <code>int('10110', 2)</code> или <code>int('A5', 16)</code>.</li>
+                    </ul>
+<pre><code># Универсальный перевод числа n из 10-й в систему с основанием base
+def to_base(n, base):
+    res = ''
+    while n > 0:
+        res = str(n % base) + res
+        n //= base
+    return res</code></pre>
+                </div>
+            </div>
+
+            <!-- Блок 2 -->
+            <div class="theory-card" id="sec2">
+                <div class="theory-header">2. Работа со строками (Задания ЕГЭ №8, №12, №24)</div>
+                <div class="theory-body">
+                    <ul>
+                        <li><code>s.count('A')</code> — подсчитывает количество непересекающихся вхождений подстроки.</li>
+                        <li><code>s.replace('11', '2', 1)</code> — заменяет подстроку (третий аргумент ограничивает число замен; для задачи №12 обычно ставят <code>1</code>).</li>
+                        <li><code>s[::-1]</code> — переворачивает строку задом наперед.</li>
+                        <li><code>ord('A')</code> и <code>chr(65)</code> — получение ASCII-кода символа и обратный перевод кода в символ.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Блок 3 -->
+            <div class="theory-card" id="sec3">
+                <div class="theory-header">3. Комбинаторика — модуль itertools (Задание ЕГЭ №8)</div>
+                <div class="theory-body">
+                    <p>Модуль позволяет быстро перебирать все возможные слова и комбинации букв без вложенных циклов.</p>
+<pre><code>from itertools import product, permutations
+
+# Все комбинации длины 4 с повторениями букв
+for p in product('АБВГ', repeat=4):
+    word = ''.join(p)
+
+# Все перестановки букв без повторений
+for p in permutations('АБВГ'):
+    word = ''.join(p)</code></pre>
+                </div>
+            </div>
+
+            <!-- Блок 4 -->
+            <div class="theory-card" id="sec4">
+                <div class="theory-header">4. Чтение данных из файлов (Задания ЕГЭ №9, №17, №24, №26, №27)</div>
+                <div class="theory-body">
+<pre><code># Чтение списка чисел (по одному числу в каждой строке файла)
+with open('17.txt') as f:
+    nums = [int(x) for x in f]
+
+# Чтение таблицы чисел (несколько чисел через пробел в строке)
+with open('9.txt') as f:
+    matrix = [[int(x) for x in line.split()] for line in f]</code></pre>
+                </div>
+            </div>
+
+            <!-- Блок 5 -->
+            <div class="theory-card" id="sec5">
+                <div class="theory-header">5. Полезные встроенные функции</div>
+                <div class="theory-body">
+                    <ul>
+                        <li><code>all([x > 0 for x in a])</code> — возвращает <code>True</code>, если условие выполняется для <b>всех</b> элементов списка.</li>
+                        <li><code>any([x % 2 == 0 for x in a])</code> — возвращает <code>True</code>, если условие выполняется хотя бы для <b>одного</b> элемента.</li>
+                        <li><code>sum(a)</code>, <code>min(a)</code>, <code>max(a)</code>, <code>len(a)</code> — сумма, минимум, максимум и длина списка.</li>
+                        <li><code>sorted(a, reverse=True)</code> — возвращает новый список, отсортированный по убыванию.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
+

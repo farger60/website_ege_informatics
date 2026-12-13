@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatics land</title>
+
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f7f9fa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #4a6984;
+            color: white;
+            padding: 15px 20px;
+            border-bottom: 4px solid #34495e;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: normal;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #ced6e0;
+        }
+
+
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border: 1px solid #d3d3d3;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+
+        .sidebar {
+            width: 240px;
+            background-color: #f4f6f7;
+            border-right: 1px solid #d3d3d3;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .sidebar h3 {
+            font-size: 14px;
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+        .sidebar ul li {
+            margin-bottom: 8px;
+        }
+        .sidebar ul li a {
+            font-size: 13px;
+            color: #2980b9;
+            text-decoration: none;
+        }
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Основной контент каталога заданий */
+        .content {
+            flex: 1;
+            padding: 25px;
+        }
+        .content h2 {
+            font-size: 20px;
+            color: #4a6984;
+            margin-top: 0;
+            border-bottom: 2px solid #4a6984;
+            padding-bottom: 8px;
+        }
+
+
+        .prob_block {
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .prob_title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #4a6984;
+            background: #edf2f7;
+            padding: 8px 12px;
+            margin: -20px -20px 15px -20px;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .prob_text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .prob_img {
+            max-width: 100%;
+            margin: 10px 0;
+            display: block;
+            border: 1px solid #eee;
+        }
+
+        /* Инпуты и кнопки в стиле Решу ЕГЭ */
+        .answer-area {
+            background-color: #f8fafc;
+            padding: 12px;
+            border: 1px dashed #cbd5e1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .answer-area label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .answer-area input[type="text"] {
+            padding: 5px 8px;
+            border: 1px solid #a0aec0;
+            font-size: 14px;
+            width: 150px;
+        }
+        .btn-check {
+            background-color: #4a6984;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .btn-check:hover {
+            background-color: #34495e;
+        }
+        .btn-solution {
+            background-color: #e2e8f0;
+            color: #4a5568;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .btn-solution:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* Статусы проверки */
+        .badge {
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-left: 10px;
+        }
+        .badge-success { background-color: #def7ec; color: #03543f; border: 1px solid #8fedb7; }
+        .badge-danger { background-color: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
+
+        /* Блок разбора решения */
+        .solution_block {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fffde7;
+            border-left: 4px solid #fdd835;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-line; /* Сохраняет переносы строк */
+        }
+        .solution_title {
+            font-weight: bold;
+            color: #827717;
+            margin-bottom: 5px;
+        }
+        @media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+    img, table, pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Informatics land</h1>
+        <p>Сайт для подготовки к ЕГЭ по информатике</p>
+    </header>
+
+    <div class="main-container">
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <h3>Каталог заданий</h3>
+            <ul>
+                {% for task in tasks %}
+                <li><a href="#task-{{ task.id }}">Задание {{ task.task_num }}. {{ task.topic.split('(')[0] }}</a></li>
+                {% endfor %}
+            </ul>
+            <h3>Полезное</h3>
+            <ul>
+                <li><a href="{{ url_for('variants')}}">Варианты ЕГЭ 2026</a></li>
+                <li><a href="{{ url_for('python_guide') }}">Справочник Python</a></li>
+                <li><a href="{{url_for('score_scale')}}">Шкала перевода баллов</a></li>
+                <li><a href="/video-review">Видеоразбор демоверсии</a></li>
+            </ul>
+        </aside>
+
+        <!-- Основная область с задачами -->
+        <main class="content">
+            <h2>Каталог заданий</h2>
+
+            {% for task in tasks %}
+            <div class="prob_block" id="task-{{ task.id }}">
+                <div class="prob_title">
+                    Задание № {{ task.id }} (ЕГЭ №{{ task.task_num }}) |  {{ task.topic }}
+                </div>
+
+                <div class="prob_text">
+                    {{ task.text }}
+                    {% if task.image %}
+                        <img src="{{ task.image }}" alt="График к заданию" class="prob_img">
+                    {% endif %}
+                </div>
+
+                <!-- Форма отправки ответа -->
+                <div class="answer-area">
+                    <form method="POST" action="/check/{{ task.id }}" style="display: inline-flex; align-items: center; gap: 10px;">
+                        <label for="ans-{{ task.id }}">Ответ:</label>
+                        <input type="text" id="ans-{{ task.id }}" name="user_answer"
+                               value="{{ data['answers'][task.id]['user_ans'] if task.id in data['answers'] else '' }}"
+                               placeholder="Введите ответ" required autocomplete="off">
+                        <button type="submit" class="btn-check">Ответить</button>
+                    </form>
+
+                    <!-- Статус проверки -->
+                    {% if task.id in data['answers'] %}
+                        {% if data['answers'][task.id]['is_correct'] %}
+                            <span class="badge badge-success">Верно</span>
+                        {% else %}
+                            <span class="badge badge-danger">Неверно (Правильный ответ: {{ task.correct_answer }})</span>
+                        {% endif %}
+                    {% endif %}
+
+                    <!-- Переключатель показа решения -->
+                    <form method="POST" action="/solution/{{ task.id }}" style="display:inline; margin-left: auto;">
+                        <button type="submit" class="btn-solution">
+                            {% if task.id in data['show_solutions'] %}Скрыть решение{% else %}Пояснение{% endif %}
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Блок раскрывающегося решения -->
+                {% if task.id in data['show_solutions'] %}
+                <div class="solution_block">
+                    <div class="solution_title">Решение и обоснование:</div>
+                    {{ task.solution }}
+                </div>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+        </main>
+    </div>
+
+</body>
+</html>
+
+

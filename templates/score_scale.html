@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шкала перевода баллов ЕГЭ — Informatics land</title>
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .header {
+            background-color: #465768;
+            color: #ffffff;
+            padding: 15px 30px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: normal;
+        }
+        .header p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .sidebar a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            text-decoration: underline;
+        }
+        .sidebar a.active {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .content {
+            flex-grow: 1;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e4e8;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Карточки с информацией и калькулятором */
+        .info-card {
+            border: 1px solid #e0e4e8;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .info-header {
+            background-color: #eef3f8;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e4e8;
+        }
+        .info-body {
+            padding: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Калькулятор */
+        .calc-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .calc-box input[type="number"] {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 15px;
+            width: 100px;
+        }
+        .calc-result {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Таблица перевода баллов */
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #e0e4e8;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #eef3f8;
+            color: #2c3e50;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fbfd;
+        }
+
+        /* Выделение порогов */
+        .row-fail {
+            background-color: #fdecea !important;
+            color: #a94442;
+        }
+        .row-pass {
+            background-color: #fff8e5 !important;
+            font-weight: bold;
+        }
+        .row-vuz {
+            background-color: #e8f5e9 !important;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .legend {
+            margin-top: 15px;
+            font-size: 13px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            display: inline-block;
+            border: 1px solid #ccc;
+        }
+        @media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+    img, table, pre {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Informatics land</h1>
+        <p>Сайт для подготовки к ЕГЭ по информатике</p>
+    </div>
+
+    <div class="main-container">
+        <!-- Левое меню -->
+        <aside class="sidebar">
+            <h3>Навигация</h3>
+            <ul>
+                <li><a href="{{ url_for('index') }}">← Вернуться к каталогу заданий</a></li>
+            </ul>
+
+            <h3>Полезное</h3>
+            <ul>
+                <li><a href="{{ url_for('variants') }}">Варианты ЕГЭ 2026</a></li>
+                <li><a href="{{ url_for('python_guide') }}">Справочник Python</a></li>
+                <li><a href="{{ url_for('score_scale') }}" class="active">Шкала перевода баллов</a></li>
+                <li><a href="/video-review">Видеоразбор демоверсии</a></li>
+            </ul>
+        </aside>
+
+        <!-- Правая часть -->
+        <main class="content">
+            <h2>Шкала перевода баллов ЕГЭ по информатике (2026)</h2>
+
+            <!-- Как начисляются баллы -->
+            <div class="info-card">
+                <div class="info-header">Система оценивания работы</div>
+                <div class="info-body">
+                    Всего в экзаменационной работе <b>27 заданий</b>. Максимальный первичный балл — <b>29</b>:
+                    <ul style="margin-bottom: 0;">
+                        <li><b>Задания №1 – №25:</b> оцениваются по <b>1 первичному баллу</b> за каждый верный ответ.</li>
+                        <li><b>Задания №26 и №27:</b> оцениваются максимум в <b>2 первичных балла</b> каждое.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Интерактивный калькулятор -->
+            <div class="info-card">
+                <div class="info-header">Быстрый расчёт тестового балла</div>
+                <div class="info-body">
+                    <div class="calc-box">
+                        <label for="rawScore">Введите первичный балл (от 0 до 29):</label>
+                        <input type="number" id="rawScore" min="0" max="29" value="20" oninput="calculateScore()">
+                        <div class="calc-result" id="calcOutput">Тестовый балл: 78</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица перевода -->
+            <div class="info-card">
+                <div class="info-header">Таблица соответствия первичных и тестовых баллов</div>
+                <div class="info-body">
+                    <div class="tables-grid">
+                        <!-- Первая колонка: 0 - 14 -->
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Первичный балл</th>
+                                    <th>Тестовый балл (100)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="row-fail"><td>0</td><td>0</td></tr>
+                                <tr class="row-fail"><td>1</td><td>7</td></tr>
+                                <tr class="row-fail"><td>2</td><td>14</td></tr>
+                                <tr class="row-fail"><td>3</td><td>20</td></tr>
+                                <tr class="row-fail"><td>4</td><td>27</td></tr>
+                                <tr class="row-fail"><td>5</td><td>34</td></tr>
+                                <tr class="row-pass"><td>6</td><td>40 (Порог)</td></tr>
+                                <tr><td>7</td><td>43</td></tr>
+                                <tr class="row-vuz"><td>8</td><td>46 (Вузы)</td></tr>
+                                <tr><td>9</td><td>48</td></tr>
+                                <tr><td>10</td><td>51</td></tr>
+                                <tr><td>11</td><td>54</td></tr>
+                                <tr><td>12</td><td>56</td></tr>
+                                <tr><td>13</td><td>59</td></tr>
+                                <tr><td>14</td><td>62</td></tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Вторая колонка: 15 - 29 -->
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Первичный балл</th>
+                                    <th>Тестовый балл (100)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>15</td><td>64</td></tr>
+                                <tr><td>16</td><td>67</td></tr>
+                                <tr><td>17</td><td>70</td></tr>
+                                <tr><td>18</td><td>72</td></tr>
+                                <tr><td>19</td><td>75</td></tr>
+                                <tr><td>20</td><td>78</td></tr>
+                                <tr><td>21</td><td>80</td></tr>
+                                <tr><td>22</td><td>83</td></tr>
+                                <tr><td>23</td><td>85</td></tr>
+                                <tr><td>24</td><td>88</td></tr>
+                                <tr><td>25</td><td>90</td></tr>
+                                <tr><td>26</td><td>93</td></tr>
+                                <tr><td>27</td><td>95</td></tr>
+                                <tr><td>28</td><td>98</td></tr>
+                                <tr class="row-vuz"><td>29</td><td>100</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="dot" style="background:#fdecea;"></i> Порог не пройден (0–39)</span>
+                        <span><i class="dot" style="background:#fff8e5;"></i> Минимальный порог Рособрнадзора (40 баллов)</span>
+                        <span><i class="dot" style="background:#e8f5e9;"></i> Порог для вузов Минобрнауки (46 баллов)</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const scale = "0,7,14,20,27,34,40,43,46,48,51,54,56,59,62,64,67,70,72,75,78,80,83,85,88,90,93,95,98,100".split(",");
+
+        function calculateScore() {
+            const val = parseInt(document.getElementById('rawScore').value, 10);
+            const out = document.getElementById('calcOutput');
+
+            if (isNaN(val) || val < 0 || val > 29) {
+                out.innerText = 'Введите число от 0 до 29';
+                out.style.color = '#c0392b';
+                return;
+            }
+
+            out.style.color = '#2c3e50';
+            let status = '';
+            if (val < 6) {
+                status = ' (Порог не пройден)';
+            } else if (val < 8) {
+                status = ' (Порог пройден, но ниже минимума вузов Минобрнауки)';
+            } else {
+                status = ' (Достаточно для подачи документов в вуз)';
+            }
+
+            out.innerText = 'Тестовый балл: ' + scale[val] + status;
+        }
+    </script>
+
+</body>
+</html>
